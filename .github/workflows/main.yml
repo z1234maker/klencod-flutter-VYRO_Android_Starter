@@ -44,6 +44,15 @@ jobs:
       - name: Generate Android platform runner
         run: flutter create --platforms=android --org com.vyro .
 
+      # The generated Android Gradle plugin requires Gradle 9.3.1 or newer.
+      # Flutter's generated wrapper currently defaults to an older Gradle version.
+      - name: Update Gradle wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          sed -i -E 's#gradle-[0-9.]+-(all|bin)\.zip#gradle-9.3.1-bin.zip#' android/gradle/wrapper/gradle-wrapper.properties
+          grep 'distributionUrl' android/gradle/wrapper/gradle-wrapper.properties
+
       - name: Restore VYRO Android manifest
         shell: bash
         run: |
