@@ -26,7 +26,7 @@ class VyroTheme {
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: VyroColors.black,
-      indicatorColor: VyroColors.graphite.withOpacity(.55),
+      indicatorColor: VyroColors.graphite.withValues(alpha: .55),
       labelTextStyle: WidgetStateProperty.all(
         const TextStyle(fontSize: 10, fontWeight: FontWeight.w500),
       ),
